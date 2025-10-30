@@ -1,0 +1,78 @@
+:root{
+  --gap: 20px;
+  --card-padding: 15px;
+  --card-bg: #0f1724;
+  --card-foreground: #e6eef8;
+  --accent-default: #555;       
+  --accent-priority: #00FFFF;   
+  --accent-hover: #FF00FF;      
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+html,body{ height:100%; background:#071029; color:var(--card-foreground); font-family:Inter,system-ui,Arial,sans-serif; }
+
+#mission-control{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: var(--gap);                        
+  padding: 40px;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+.asset-card{
+  display: flex;               
+  flex-direction: column;      
+  padding: var(--card-padding);
+  min-height: 180px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  position: relative;          
+  border: 2px solid var(--accent-default); 
+  transition: border-color 200ms ease, transform 150ms ease;
+}
+
+.asset-card h3{ font-size: 1.05rem; margin-bottom: 8px; }
+.asset-card p{ font-size: 0.95rem; line-height: 1.35; }
+
+.asset-status{
+  margin-top: auto; 
+  font-weight: 600;
+  padding-top: 12px;
+}
+
+.asset-card::after{
+  content: "Buka Arsip Proyek";
+  position: absolute;
+  inset: 0;                     
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  background: rgba(0,0,0,0.65);
+  color: var(--card-foreground);
+  border-radius: 12px;
+  opacity: 0;                    
+  pointer-events: none;         
+  transition: opacity 220ms ease;
+}
+
+.asset-card:hover::after{ opacity: 1; }
+
+#priority-alpha{
+  border: 2px solid var(--accent-priority); 
+}
+
+
+.asset-card.asset-card.asset-card.asset-card.asset-card.asset-card.asset-card.asset-card.asset-card.asset-card.asset-card:hover{
+  border: 2px solid var(--accent-hover);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 900px){
+  #mission-control{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px){
+  #mission-control{ grid-template-columns: 1fr; }
+}
